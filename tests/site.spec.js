@@ -107,7 +107,8 @@ test("스튜디오의 기구를 고르면 사진과 설명이 함께 바뀐다",
 	for (const index of [1, 2, 0]) {
 		const item = details.nth(index);
 		await item.locator("summary").click();
-		await expect(item.locator("p")).toBeVisible();
+		await expect(item.locator("p").first()).toBeVisible();
+		await expect(item.locator("p").filter({ hasText: "수업 예시" })).toBeVisible();
 		await expect(page.locator(".equipment details[open]")).toHaveCount(1);
 		await expect(page.locator(".studio-photos img:visible")).toHaveAttribute(
 			"alt",

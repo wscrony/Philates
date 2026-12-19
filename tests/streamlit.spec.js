@@ -10,6 +10,8 @@ for (const [width, height] of [
 		const iframe = page.locator('iframe[title="st.iframe"]');
 		const site = iframe.contentFrame();
 		await expect(site.getByRole("heading", { level: 1 })).toContainText("Pilates");
+		await expect(site.locator("#first-lesson .lesson-steps li")).toHaveCount(4);
+		await expect(site.locator("#training .modules details")).toHaveCount(4);
 		await expect(iframe).toHaveCSS("height", height + "px");
 		await expect(iframe).toHaveCSS("width", width + "px");
 		await expect(site.locator('[data-slide][aria-hidden="false"] img')).toHaveJSProperty("naturalWidth", 1830);
@@ -21,7 +23,9 @@ for (const [width, height] of [
 		}
 		await expect(site.locator("#programs")).toBeInViewport();
 		await site.locator('[data-program="duet"]').click();
+		await expect(site.locator("#program-dialog .example-steps li")).toHaveCount(3);
 		await site.locator("#program-dialog [data-consult]").click();
 		await expect(site.locator("#message")).toContainText("듀엣 레슨");
+		await expect(site.locator("#message")).toContainText("1인당 수강료");
 	});
 }

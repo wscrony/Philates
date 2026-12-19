@@ -23,6 +23,6 @@ st.html("""
     """)
 # Resolve from the app's base URL, including the prefix added by Community Cloud.
 st.iframe(
-    '<meta http-equiv="refresh" content="0;url=./app/static/index.html">',
+    '<meta http-equiv="refresh" content="0;url=./app/static/index.html?v=2">',
     height="stretch",
 )

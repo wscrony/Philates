@@ -7,7 +7,7 @@
 		<title>로즈 필라테스 아카데미 | Rose Pilates Academy</title>
 		<meta
 			name="description"
-			content="로즈 코치와 함께하는 필라테스. 개인 레슨과 듀엣 레슨, 지도자 과정의 차이를 살펴보고 나에게 맞는 수업을 찾아보세요."
+			content="로즈 코치의 기구 필라테스 아카데미. 일대일·듀엣 레슨의 수업 예시와 첫 방문 준비물, 리포머·체어·래더 배럴 사용법, 지도자 과정의 실습 내용을 살펴보세요."
 		/>
 		<link rel="icon" href="rose.svg" />
 		<link
@@ -24,8 +24,8 @@
 			type="font/woff2"
 			crossorigin
 		/>
-		<link rel="stylesheet" href="style.css" />
-		<script defer src="app.js"></script>
+		<link rel="stylesheet" href="style.css?v=2" />
+		<script defer src="app.js?v=2"></script>
 	</head>
 	<body>
 		<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -53,7 +53,9 @@
 					<a href="#home" aria-current="location">홈</a>
 					<a href="#about">로즈 코치</a>
 					<a href="#programs">프로그램</a>
+					<a href="#first-lesson">첫 수업</a>
 					<a href="#studio">스튜디오</a>
+					<a href="#training">지도자 과정</a>
 					<a href="#faq">자주 묻는 질문</a>
 				</nav>
 				<div class="header-actions">
@@ -107,9 +109,9 @@
 						</span>
 					</h1>
 					<p class="intro">
-						내 몸을 이해하고 움직임의 깊이를 더하는
+						로즈 코치와 함께하는 기구 필라테스
 						<br />
-						로즈 코치의 필라테스 아카데미
+						일대일·듀엣 레슨부터 지도자 과정까지
 					</p>
 					<a class="button" href="#programs">
 						프로그램 둘러보기
@@ -159,12 +161,17 @@
 						로즈 코치입니다.
 					</h2>
 					<p>
-						같은 동작을 해도 누군가는 어깨에 힘이 들어가고, 누군가는 숨을 잠시 멈춰요. 수업은 그 작은 차이를 함께
-						살펴보는 데서 시작합니다.
+						“선생님, 팔을 어디까지 올려야 해요?” 이럴 때 저는 한 가지를 더 여쭤봐요. “어디까지 올렸을 때 목과 어깨가
+						가장 편했어요?”
 					</p>
 					<p>
-						발을 놓는 위치를 조금 바꾸거나 숨을 내쉬는 시간을 늘려 보세요. 내 몸에서 무엇이 달라졌는지 스스로 느낄 수
-						있도록 곁에서 안내할게요.
+						팔을 올리다 보면 어느 순간 어깨가 귀에 가까워지기도 하고, 나도 모르게 숨을 참기도 해요. 그 순간을 함께
+						찾아봅니다. 이번에는 팔꿈치를 살짝 굽혀 보고, 다음에는 팔을 올리는 속도만 바꿔 봐요. 한 번에 하나씩 바꿔야
+						어떤 차이가 있었는지 알 수 있거든요.
+					</p>
+					<p>
+						수업을 마치고 높은 선반에서 컵을 꺼낼 때, 오늘 찾은 편안한 움직임이 떠오르면 좋겠어요. 강사를 준비하는
+						분과는 여기서 한 걸음 더 나아가, 그 감각을 다른 사람에게 어떤 말로 전할지 연습합니다.
 					</p>
 					<span class="signature" lang="en">Rose</span>
 				</div>
@@ -173,7 +180,10 @@
 			<section id="programs" class="section programs" aria-labelledby="program-title">
 				<div class="wrap">
 					<p class="overline" lang="en">Our programs</p>
-					<h2 id="program-title">프로그램</h2>
+					<h2 id="program-title">나에게 맞는 수업 찾기</h2>
+					<p class="lead">
+						혼자 집중하고 싶은지, 누군가와 함께 배우고 싶은지, 직접 가르쳐 보고 싶은지에 따라 골라 보세요.
+					</p>
 					<div class="program-grid">
 						<button data-program="private" aria-haspopup="dialog">
 							<span class="photo">
@@ -183,7 +193,11 @@
 								프라이빗 레슨
 								<svg class="icon" aria-hidden="true"><use href="#diagonal" /></svg>
 							</span>
-							<span class="description">움직임을 세심히 살피는 일대일 수업</span>
+							<span class="description">
+								기구가 낯설거나 특정 동작에서 매번 막히는 분께 권해요. 로즈 코치와 일대일로 자세와 속도를 바꿔 가며 내게
+								맞는 방법을 찾습니다.
+							</span>
+							<span class="program-more">일대일 수업 예시 보기</span>
 						</button>
 						<button data-program="duet" aria-haspopup="dialog">
 							<span class="photo">
@@ -193,7 +207,11 @@
 								듀엣 레슨
 								<svg class="icon" aria-hidden="true"><use href="#diagonal" /></svg>
 							</span>
-							<span class="description">친구나 가족과 함께 배우는 두 사람의 수업</span>
+							<span class="description">
+								친구나 가족과 같은 시간에 운동하고 싶은 두 분을 위한 수업이에요. 한 가지 동작을 각자의 경험에 맞춰 두
+								가지 난이도로 연습합니다.
+							</span>
+							<span class="program-more">듀엣 수업 예시 보기</span>
 						</button>
 						<button data-program="training" aria-haspopup="dialog">
 							<span class="photo">
@@ -203,10 +221,79 @@
 								지도자 과정
 								<svg class="icon" aria-hidden="true"><use href="#diagonal" /></svg>
 							</span>
-							<span class="description">동작의 원리를 익히고 가르치는 연습</span>
+							<span class="description">
+								내가 익힌 동작을 다른 사람에게 설명하고 싶다면 여기서 시작하세요. 동작을 분석하고 짧은 수업을 직접
+								진행하며 말과 시범을 다듬습니다.
+							</span>
+							<span class="program-more">지도 실습 예시 보기</span>
 						</button>
 					</div>
 				</div>
+			</section>
+
+			<section id="first-lesson" class="section wrap first-lesson" aria-labelledby="lesson-title">
+				<div class="lesson-intro">
+					<p class="overline" lang="en">Your first lesson</p>
+					<h2 id="lesson-title">첫 수업, 이렇게 시작해요</h2>
+					<p class="lead">
+						“계단을 오를 때마다 한쪽 다리에만 힘이 들어가요. 왜 그럴까요?” 일상에서 느낀 작은 차이도 좋은 수업 주제가
+						됩니다. 이런 질문으로 시작한 첫 수업을 따라가 볼까요?
+					</p>
+					<aside class="packing" aria-labelledby="packing-title">
+						<h3 id="packing-title">방문 전 챙길 것</h3>
+						<ul>
+							<li>팔과 다리를 굽혔다 펴기 편한 운동복</li>
+							<li>발바닥에 미끄럼 방지 처리가 된 양말</li>
+							<li>물 한 병과 긴 머리를 묶을 머리끈</li>
+						</ul>
+						<p>기구를 사용해 본 적이 없어도 괜찮아요. 평소 궁금했던 움직임 하나만 생각해 오세요.</p>
+					</aside>
+				</div>
+				<ol class="lesson-steps" aria-label="첫 수업 진행 예시">
+					<li>
+						<h3>계단을 오를 때의 느낌을 이야기해요</h3>
+						<p>
+							어느 발로 첫 계단을 딛는지, 계단을 오를 때와 내려갈 때 느낌이 같은지 이야기를 나눕니다. 오늘 살펴볼 주제를
+							‘두 발이 바닥을 누르는 느낌’으로 좁혀 봅니다.
+						</p>
+					</li>
+					<li>
+						<h3>익숙한 동작에서 출발해요</h3>
+						<p>
+							의자에 앉았다가 일어설 때 발뒤꿈치와 발 앞쪽에 무게가 어떻게 실리는지 살핍니다. 코치는 양쪽 무릎이 동시에
+							펴지는지, 몸통이 어느 쪽으로 기울어지는지 관찰해요.
+						</p>
+					</li>
+					<li>
+						<h3>리포머에서 두 발을 비교해요</h3>
+						<p>
+							발을 대는 바의 위치와 몸을 받쳐 주는 판의 움직임을 먼저 익혀요. 누워서 두 발로 바를 밀고 돌아오며 어느
+							쪽이 먼저 바를 누르는지, 돌아올 때도 같은 느낌인지 비교합니다.
+						</p>
+					</li>
+					<li>
+						<h3>다시 의자에서 일어나 봐요</h3>
+						<p>
+							처음 앉았던 의자에서 다시 일어서며 두 발에 실리는 무게를 비교해요. 다음에 계단을 오를 때 살펴볼 점을 하나
+							정해 두고, 다음 수업에서 어떤 차이를 느꼈는지 이야기합니다.
+						</p>
+						<details class="lesson-log">
+							<summary>수업 후 세 줄 기록 예시</summary>
+							<p>
+								<strong>처음 느낀 점</strong>
+								의자에서 일어날 때 오른발이 먼저 바닥을 밀었다.
+							</p>
+							<p>
+								<strong>도움이 된 말</strong>
+								“양쪽 발뒤꿈치로 바닥을 동시에 눌러 볼까요?”라는 말에 왼발의 감각도 느껴졌다.
+							</p>
+							<p>
+								<strong>다음 질문</strong>
+								계단을 오를 때는 위 칸을 짚는 발과 아래 칸을 미는 발 중 어느 쪽에 더 힘이 들어갈까?
+							</p>
+						</details>
+					</li>
+				</ol>
 			</section>
 
 			<section id="studio" class="section wrap studio" aria-labelledby="studio-title">
@@ -220,8 +307,13 @@
 								<span lang="en">Chair</span>
 							</summary>
 							<p>
-								스프링이 달린 페달을 손이나 발로 눌러 봅니다. 페달이 천천히 올라오는 동안 몸의 중심을 유지하는 연습을
-								해요.
+								의자처럼 생긴 좌석 아래에 스프링으로 연결된 페달이 있어요. 손이나 발로 페달을 누르면 내려가고 힘을 덜면
+								다시 올라옵니다.
+							</p>
+							<p>
+								<strong>수업 예시</strong>
+								옆으로 앉아 한 손으로 페달을 누르는 ‘머메이드’ 동작을 살펴봅니다. 페달이 올라오는 동안 골반의 어느 쪽에
+								무게가 실리는지 느껴 봐요.
 							</p>
 						</details>
 						<details name="apparatus">
@@ -230,8 +322,13 @@
 								<span lang="en">Reformer</span>
 							</summary>
 							<p>
-								레일 위에서 움직이는 발판에 몸을 싣고 밀고 당기는 기구예요. 스프링의 저항을 달리하며 다리와 몸통의
-								움직임을 연결합니다.
+								몸을 받치는 판을 ‘캐리지’, 발을 대는 막대를 ‘풋바’라고 해요. 풋바를 밀면 캐리지가 레일을 따라
+								움직입니다. 스프링은 동작에 따라 움직임을 돕거나 저항을 줍니다.
+							</p>
+							<p>
+								<strong>수업 예시</strong>
+								누워서 다리를 굽혔다 펴는 ‘풋워크’로 시작해요. 캐리지를 밀어낼 때와 되돌아올 때 중 어느 쪽에서 속도를
+								조절하기 어려운지 비교합니다.
 							</p>
 						</details>
 						<details name="apparatus">
@@ -240,8 +337,13 @@
 								<span lang="en">Ladder Barrel</span>
 							</summary>
 							<p>
-								둥근 곡면과 사다리가 몸을 받쳐 줍니다. 곡선을 따라 등을 펴고 옆구리를 늘이며 척추가 움직이는 방향을 느껴
-								봅니다.
+								둥근 받침과 사다리가 마주 보고 있어요. 발을 사다리에 지지하고 몸통을 곡면에 기대면 어느 부분이 받침에
+								닿고 떨어지는지 느낄 수 있습니다.
+							</p>
+							<p>
+								<strong>수업 예시</strong>
+								옆구리를 받침에 대고 몸통을 옆으로 기울여 봅니다. 기울일 때 늘어나는 쪽과 다시 몸을 일으킬 때 힘이
+								들어가는 쪽을 구분해 봐요.
 							</p>
 						</details>
 					</div>
@@ -260,44 +362,228 @@
 				</div>
 			</section>
 
+			<section id="training" class="section training" aria-labelledby="training-title">
+				<div class="wrap">
+					<p class="overline" lang="en">Teacher training</p>
+					<h2 id="training-title">지도자 과정</h2>
+					<p class="lead">
+						동작을 처음 배우는 사람에게 어떻게 설명하면 좋을까요? 한 동작을 직접 해 보고, 다른 사람의 움직임을 관찰하고,
+						짧은 수업으로 구성해 보는 과정입니다.
+					</p>
+					<div class="training-content">
+						<div class="modules">
+							<h3>네 가지 실습 주제</h3>
+							<details name="module" open>
+								<summary>
+									<span>01</span>
+									기초 해부학과 움직임 관찰
+								</summary>
+								<p>
+									매트에 누워 한쪽 무릎을 드는 동작을 예로 들어요. 고관절에서 다리가 움직일 때 골반이 언제, 어느
+									방향으로 따라 움직이는지 앞과 옆에서 살펴봅니다.
+								</p>
+								<p>
+									<strong>실습 과제</strong>
+									“중심이 약해요”라는 첫인상을 “오른발이 바닥에서 떨어질 때 골반이 왼쪽으로 기울어요”처럼 눈으로 확인한
+									장면으로 바꿔 적습니다.
+								</p>
+							</details>
+							<details name="module">
+								<summary>
+									<span>02</span>
+									매트와 기구에서 동작 비교
+								</summary>
+								<p>
+									매트에 앉아 옆으로 기울이는 동작을 체어에서도 해 봅니다. 바닥에 손을 짚을 때와 움직이는 페달에 손을 댈
+									때 몸통을 지지하는 방법이 어떻게 달라지는지 알아봅니다.
+								</p>
+								<p>
+									<strong>실습 과제</strong>
+									출발 자세, 손이 닿는 곳, 돌아오는 방법을 나란히 적고, 두 동작 중 어떤 것을 먼저 가르칠지 이유와 함께
+									설명합니다.
+								</p>
+							</details>
+							<details name="module">
+								<summary>
+									<span>03</span>
+									말과 시범으로 안내하는 법
+								</summary>
+								<p>
+									동작을 이끄는 짧은 말을 ‘큐잉’이라고 해요. 어디를 움직일지, 어느 방향으로 갈지, 언제 멈출지를 한 번에
+									하나씩 전달합니다. 상대가 움직일 시간을 주고 설명이 통했는지 확인해요.
+								</p>
+								<p>
+									<strong>실습 과제</strong>
+									같은 동작을 말로 한 번, 시범으로 한 번 안내해요. 짝에게 어느 부분에서 이해가 쉬웠는지 듣고 첫 문장을
+									다시 써 봅니다.
+								</p>
+							</details>
+							<details name="module">
+								<summary>
+									<span>04</span>
+									수업 설계와 모의 지도
+								</summary>
+								<p>
+									‘앉았다 일어날 때 두 발의 압력을 느끼기’처럼 구체적인 목표를 정합니다. 준비 동작에서 시작해 기구
+									동작을 거쳐 마지막에 처음 움직임을 다시 확인하도록 순서를 짜 봅니다.
+								</p>
+								<p>
+									<strong>실습 과제</strong>
+									짧은 수업을 진행하면서 예상과 다른 반응이 나온 순간을 기록해요. 다시 가르친다면 어느 동작을 더 쉽게
+									바꾸고, 어떤 설명을 덜어낼지 정리합니다.
+								</p>
+							</details>
+						</div>
+						<aside class="teaching-note" aria-labelledby="note-title">
+							<p class="overline" lang="en">Rose’s teaching notes</p>
+							<h3 id="note-title">“천천히”를 어떻게 설명할까요?</h3>
+							<p>리포머 풋워크를 지도하는 상황을 예로 들어 볼게요.</p>
+							<dl>
+								<dt>관찰한 장면</dt>
+								<dd>다리를 뻗을 때는 속도가 일정한데, 무릎을 굽히고 돌아오는 마지막 구간에서 캐리지가 빨라져요.</dd>
+								<dt>건네 볼 한마디</dt>
+								<dd>“제가 하나, 둘, 셋을 세 볼게요. 셋에 맞춰 처음 자리로 돌아와 볼까요?”</dd>
+								<dt>다음에 확인할 것</dt>
+								<dd>마지막 구간에서도 속도가 일정했나요? 숫자를 세어 주지 않아도 같은 리듬으로 돌아올 수 있나요?</dd>
+							</dl>
+						</aside>
+					</div>
+					<div class="training-inquiry">
+						<p>
+							지도 경험과 연습해 보고 싶은 주제를 알려 주세요.
+							<br />
+							교육 일정과 실습 방식에 대한 질문을 함께 준비할 수 있어요.
+						</p>
+						<button class="button" data-consult="training">
+							지도자 과정 문의
+							<svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+						</button>
+					</div>
+				</div>
+			</section>
+
 			<section id="faq" class="section wrap faq" aria-labelledby="faq-title">
 				<div>
 					<p class="overline" lang="en">FAQ</p>
 					<h2 id="faq-title">자주 묻는 질문</h2>
+					<div class="faq-filters" role="group" aria-label="질문 주제">
+						<button data-topic="visit" aria-controls="visit" aria-pressed="true">첫 방문</button>
+						<button data-topic="lessons" aria-controls="lessons" aria-pressed="false">수업 선택</button>
+						<button data-topic="teachers" aria-controls="teachers" aria-pressed="false">지도자 과정</button>
+						<button data-topic="booking" aria-controls="booking" aria-pressed="false">등록과 일정</button>
+					</div>
 				</div>
 				<div class="questions">
-					<details>
-						<summary>필라테스가 처음인데 어떤 수업이 좋을까요?</summary>
-						<p>
-							혼자서 천천히 기구 사용법부터 익히고 싶다면 프라이빗 레슨을, 가까운 분과 함께 시작하고 싶다면 듀엣 레슨을
-							추천해요.
-						</p>
-					</details>
-					<details>
-						<summary>첫 수업에는 무엇을 준비하면 되나요?</summary>
-						<p>
-							움직임이 편하고 기구에 걸리지 않는 운동복과 미끄럼 방지 양말을 준비해 주세요. 머리가 길다면 머리끈도 챙겨
-							주세요.
-						</p>
-					</details>
-					<details>
-						<summary>지도자 과정에서는 무엇을 배우나요?</summary>
-						<p>
-							직접 기구를 사용하며 동작의 원리를 익힌 다음, 다른 사람의 움직임을 관찰하고 알기 쉬운 말로 동작을 설명하는
-							연습을 합니다.
-						</p>
-					</details>
-					<details>
-						<summary>수강료와 가능한 시간을 어떻게 확인하나요?</summary>
-						<p>
-							관심 프로그램과 원하는 시간대를 담아 상담 문구를 작성해 보세요. 작성한 문구를 복사해 코치에게 전달하면
-							일정과 비용을 문의할 수 있어요.
-						</p>
-						<button class="text-link" data-consult>
-							상담 문구 작성하기
-							<svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
-						</button>
-					</details>
+					<div class="faq-group" id="visit">
+						<details>
+							<summary>몸이 뻣뻣하고 운동 경험이 없어도 괜찮을까요?</summary>
+							<p>
+								네. 처음부터 손끝이 발에 닿아야 하는 건 아니에요. 앞으로 숙이는 동작이라면 무릎을 굽혔을 때와 폈을 때
+								어느 쪽에서 숨 쉬기가 편한지부터 살펴봅니다. 운동을 오래 쉬었다면 그동안 자주 해 온 일상 동작을 알려
+								주세요.
+							</p>
+						</details>
+						<details>
+							<summary>첫 수업에는 어떤 옷을 입고 가면 되나요?</summary>
+							<p>
+								누워서 무릎을 굽혀도 허리 부분이 조이지 않고, 팔을 들어도 밑단이 많이 말려 올라가지 않는 옷이 편해요.
+								등에 지퍼나 단단한 장식이 없는 상의를 권해요. 긴 머리는 누웠을 때 배기지 않게 묶어 주세요.
+							</p>
+						</details>
+						<details>
+							<summary>기구 이름도 모르는데 수업을 따라갈 수 있을까요?</summary>
+							<p>
+								처음에는 ‘캐리지’라는 이름보다 몸을 받치는 판이 어떻게 움직이는지부터 익혀요. 코치가 발을 대는 곳과 손을
+								놓는 위치를 먼저 보여 드려요. 말로 들었을 때 헷갈리면 시범을 한 번 더 요청해 주세요.
+							</p>
+							<a class="text-link" href="#studio">
+								기구 사진과 설명 보기
+								<svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+							</a>
+						</details>
+					</div>
+					<div class="faq-group" id="lessons" hidden>
+						<details>
+							<summary>일대일과 듀엣 중 어떤 수업을 고를까요?</summary>
+							<p>
+								궁금한 동작에서 자주 멈춰 질문하고 싶거나 혼자 일정을 정해야 한다면 일대일이 편해요. 함께 운동할 분이
+								있고 두 사람의 시간이 잘 맞는다면 듀엣을 살펴보세요. 서로 배우고 싶은 동작을 하나씩 골라 비교해 보는
+								것도 좋아요.
+							</p>
+						</details>
+						<details>
+							<summary>친구는 경험이 많고 저는 처음인데 함께 배울 수 있나요?</summary>
+							<p>
+								같은 주제 안에서 서로 다른 연습을 할 수 있어요. 예를 들어 한 분은 체어 페달이 움직이는 거리에
+								익숙해지고, 다른 분은 페달을 같은 속도로 올리고 내리는 데 집중할 수 있어요. 각자 해 본 기구와 원하는
+								수업 속도를 알려 주세요.
+							</p>
+						</details>
+						<details>
+							<summary>그룹 수업에서 어려웠던 동작 하나만 집중해서 배울 수 있나요?</summary>
+							<p>
+								프라이빗 레슨이 잘 맞아요. 동작 이름이 생각나지 않아도 괜찮습니다. “옆으로 누워 다리를 들 때 몸이 뒤로
+								굴러가요”처럼 출발 자세와 막힌 순간을 설명해 주시면, 동작을 나눠 어디서부터 어려웠는지 함께 살펴볼 수
+								있어요.
+							</p>
+						</details>
+					</div>
+					<div class="faq-group" id="teachers" hidden>
+						<details>
+							<summary>개인 레슨과 지도자 실습은 어떻게 다른가요?</summary>
+							<p>
+								개인 레슨에서는 내 몸에 맞는 방법을 찾습니다. 지도자 실습에서는 같은 동작을 짝에게 알려 주고, 설명을
+								들은 사람이 어떻게 움직였는지 살펴요. 이후 어떤 말을 바꾸면 더 잘 전달될지 검토합니다.
+							</p>
+						</details>
+						<details>
+							<summary>지도 경험이 없으면 무엇을 미리 준비할까요?</summary>
+							<p>
+								자신 있게 할 수 있는 동작 하나를 고르고 처음 접하는 사람에게 어떻게 설명할지 적어 보세요. 수강
+								상담에서는 매트와 기구를 각각 얼마나 경험했는지 알려 주고, 참여에 필요한 선행 수업과 준비 범위를 확인해
+								주세요.
+							</p>
+						</details>
+						<details>
+							<summary>수료나 자격 취득을 목표로 한다면 무엇을 확인해야 하나요?</summary>
+							<p>
+								과정에 포함된 개인 연습과 지도 실습 시간, 평가 방식과 수료 기준을 먼저 확인하세요. 자격증이 필요하다면
+								발급 여부와 기관명, 별도 시험이나 발급 비용까지 문의해 주세요.
+							</p>
+							<button class="text-link" data-consult="training">
+								과정 상담 문구 작성
+								<svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+							</button>
+						</details>
+					</div>
+					<div class="faq-group" id="booking" hidden>
+						<details>
+							<summary>수강료와 가능한 시간은 어떻게 문의하나요?</summary>
+							<p>
+								관심 있는 수업과 가능한 요일을 두 가지 정도 정해 주세요. “화·목 저녁에 두 사람이 함께 시작하고 싶어요.
+								한 번에 몇 분 수업하고, 한 사람당 비용은 얼마인가요?”처럼 적으면 구체적인 조건을 확인하기 좋아요.
+							</p>
+							<button class="text-link" data-consult>
+								상담 문구 작성하기
+								<svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+							</button>
+						</details>
+						<details>
+							<summary>매주 일정이 바뀌는데 등록 전에 무엇을 물어보면 좋을까요?</summary>
+							<p>
+								매주 같은 시간에 와야 하는지, 수업마다 시간을 정할 수 있는지 확인하세요. 여러 회차를 등록할 때는 사용
+								기한과 일정 변경 마감 시간도 함께 물어보세요. 듀엣이라면 한 분만 참석하기 어려운 날의 처리 방법도
+								중요해요.
+							</p>
+						</details>
+						<details>
+							<summary>상담 문구를 복사하면 예약도 되나요?</summary>
+							<p>
+								복사한 문구는 기기의 클립보드에만 담겨요. 코치와 대화하는 채널에 붙여 넣어 직접 보내 주세요. 방문 전에는
+								수업 날짜와 시작 시각, 스튜디오 주소와 출입 방법까지 답변으로 확인해 주세요.
+							</p>
+						</details>
+					</div>
 				</div>
 			</section>
 		</main>
@@ -320,23 +606,27 @@
 		</footer>
 		<dialog id="program-dialog" aria-labelledby="selected-title">
 			<div class="panel">
-				<button class="round dismiss" aria-label="닫기">
-					<svg class="icon" aria-hidden="true"><use href="#close" /></svg>
-				</button>
-				<p class="overline" lang="en" id="selected-label"></p>
-				<h2 id="selected-title"></h2>
-				<dl>
-					<dt>추천 대상</dt>
-					<dd id="audience"></dd>
-					<dt>수업 내용</dt>
-					<dd id="curriculum"></dd>
-					<dt>진행 방식</dt>
-					<dd id="format"></dd>
-				</dl>
-				<button class="button" data-consult>
-					이 과정 상담하기
-					<svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
-				</button>
+				<div class="panel-heading">
+					<button class="round dismiss" aria-label="닫기">
+						<svg class="icon" aria-hidden="true"><use href="#close" /></svg>
+					</button>
+					<p class="overline" lang="en" id="selected-label"></p>
+					<h2 id="selected-title"></h2>
+				</div>
+				<p id="audience"></p>
+				<div class="example">
+					<h3 id="example-title"></h3>
+					<ol class="example-steps"></ol>
+				</div>
+				<h3>상담 전에 생각해 볼 질문</h3>
+				<p id="reflection"></p>
+				<div class="panel-actions">
+					<a class="text-link" id="program-guide" href="#first-lesson">첫 수업 안내 보기</a>
+					<button class="button" data-consult>
+						이 과정 상담하기
+						<svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+					</button>
+				</div>
 			</div>
 		</dialog>
 		<dialog id="consult-dialog" aria-labelledby="consult-title">
@@ -347,7 +637,8 @@
 				<p class="overline" lang="en">Contact Rose</p>
 				<h2 id="consult-title">수업 상담</h2>
 				<p class="consult-note">
-					문의할 내용을 골라 문구를 복사하세요. 이곳에서 메시지가 전송되거나 수업이 예약되지는 않아요.
+					수업과 시간대를 고르면 문의 문구가 만들어져요. 복사해서 코치에게 직접 보내 주세요. 여기서는 예약이 접수되지
+					않아요.
 				</p>
 				<div class="fields">
 					<label>
@@ -370,7 +661,7 @@
 				<label>
 					추가 질문
 					<span>(선택)</span>
-					<input id="question" placeholder="예) 친구와 운동 경험이 달라도 괜찮나요?" maxlength="200" />
+					<input id="question" placeholder="예) 기구는 처음이어도 될까요?" maxlength="200" />
 				</label>
 				<div class="message" id="message"></div>
 				<button class="button" id="copy-message">

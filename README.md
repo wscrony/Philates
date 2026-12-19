@@ -1,7 +1,8 @@
 # Rose Pilates Academy
 
-로즈 코치의 수업 방식과 프로그램을 한 페이지에서 살펴보는 한국어 웹사이트입니다.
-[모바일 첫 화면](docs/mobile.webp)도 확인할 수 있습니다.
+[로즈 필라테스 아카데미](https://philates-e4ectawdrmvgqmztjbbbjm.streamlit.app/)는
+로즈 코치의 일대일·듀엣 레슨과 지도자 과정을 소개하는 한국어 웹사이트입니다.
+[모바일 첫 화면](docs/mobile.webp) · [첫 수업 안내](docs/first-lesson.webp) · [지도자 과정](docs/training.webp)
 
 ![로즈 필라테스 아카데미 첫 화면](docs/home.webp)
 
@@ -41,21 +42,25 @@ python -m streamlit run streamlit_app.py
 기존 사이트의 HTML, 사진, 글꼴과 스크립트를 그대로 사용합니다.
 개발 도구 설치 후 `STREAMLIT_TEST=1 make unit`으로 Streamlit 화면도 테스트할 수 있습니다.
 
-## 첫 버전의 범위
+## 사이트 구성
 
-- **홈과 코치 소개**에서 사진을 넘기고 로즈 코치의 수업 방식을 읽을 수 있습니다.
-- **프로그램**에서 프라이빗 레슨, 듀엣 레슨, 지도자 과정의 추천 대상과 진행 방식을 비교합니다.
-- **스튜디오**에서 체어, 리포머, 래더 배럴을 선택하면 사진과 설명이 바뀝니다.
-- **자주 묻는 질문과 상담**에서 첫 수업 준비물을 확인하고 선택한 수업, 희망 시간대, 추가 질문을 담은 문구를 복사합니다.
+- **홈과 코치 소개**에서 사진을 넘기고 일상 동작을 수업에 어떻게 활용하는지 읽어 볼 수 있습니다.
+- **프로그램**에서 프라이빗 레슨, 듀엣 레슨, 지도자 과정의 추천 대상과 세 단계 수업 예시를 비교합니다.
+- **첫 수업**에서 방문 전 준비물, 수업 진행 예시와 수업 후 세 줄 기록을 확인합니다.
+- **스튜디오**에서 체어, 리포머, 래더 배럴을 선택하면 기구 사진, 작동 원리와 동작 예시가 바뀝니다.
+- **지도자 과정**에는 네 가지 실습 주제별 과제와 리포머 풋워크를 가르치는 예시가 있습니다.
+- **자주 묻는 질문**은 첫 방문, 수업 선택, 지도자 과정, 등록과 일정별로 세 문항씩 구성했습니다.
+- **상담 문의**에서 선택한 과정에 맞춰 희망 시간대와 추가 질문을 담은 문구를 복사합니다.
 
-코치 소개와 프로그램 구성, 준비물 안내는 검토용 초안입니다. 실제 운영 정보와 상담 채널은 아직 연결하지 않았습니다.
+코치 소개, 수업 사례, 지도자 실습과 준비물 안내는 검토용 초안입니다.
+수강료, 시간표, 주소, 수료 기준과 자격증 발급 여부는 운영자가 확인한 뒤 반영해야 합니다.
 상담 문구는 브라우저 안에서 작성되며 서버에 저장하거나 전송하지 않습니다. 예약과 결제 기능도 포함하지 않았습니다.
 
 ## 콘텐츠 수정
 
 | 수정할 내용 | 파일 |
 | --- | --- |
-| 코치 소개, 프로그램 이름, 기구 설명, 자주 묻는 질문 | [site/index.html](site/index.html) |
+| 코치 소개, 프로그램 이름, 첫 수업, 기구 설명, 지도자 실습, 자주 묻는 질문 | [site/index.html](site/index.html) |
 | 과정별 상세 안내, 상담 문구, 화면 동작 | [site/app.js](site/app.js) |
 | 색상, 타이포그래피, 모바일 사진 배치 | [site/style.css](site/style.css) |
 | 웹용 사진과 로고 | [site/images](site/images), [site/rose.svg](site/rose.svg) |
@@ -66,7 +71,9 @@ python -m streamlit run streamlit_app.py
 
 - [New York Pilates](https://www.newyorkpilates.com/)의 첫 방문 안내를 참고해 프로그램 탐색과 상담 문의를 첫 화면에서 분리했습니다.
 - [Polestar Pilates](https://polestarpilates.com/about-polestar-pilates/)처럼 코치 소개에서 수업 철학을 설명했습니다.
-- [BASI Pilates](https://www.basipilates.com/education/mat-reformer/)의 과정별 안내를 참고해 프로그램 상세 항목을 통일했습니다.
+- [BASI Pilates](https://www.basipilates.com/education/mat-reformer/)의 교육 과정 안내를 참고해 동작 관찰과 지도 실습을 구분했습니다.
+- Balanced Body의 [리포머](https://www.pilates.com/ultimate-guide-to-the-pilates-reformer/)와
+  [래더 배럴](https://www.pilates.com/products/pilates-ladder-barrel/) 안내를 참고해 기구의 구조를 설명했습니다.
 
 ## 개발과 테스트
 
