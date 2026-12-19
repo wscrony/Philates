@@ -13,7 +13,7 @@ st.html("""
     <style>
         [data-testid="stHeader"] { display: none; }
         [data-testid="stMainBlockContainer"] { padding: 0; max-width: none; }
-        iframe[src$="/app/static/index.html"] {
+        iframe[title="st.iframe"] {
             display: block;
             width: 100%;
             height: 100dvh;
@@ -21,4 +21,8 @@ st.html("""
         }
     </style>
     """)
-st.iframe("/app/static/index.html", height="stretch")
+# Resolve from the app's base URL, including the prefix added by Community Cloud.
+st.iframe(
+    '<meta http-equiv="refresh" content="0;url=./app/static/index.html">',
+    height="stretch",
+)

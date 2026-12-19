@@ -6,8 +6,8 @@ for (const [width, height] of [
 ]) {
 	test(`Streamlit에서 ${width}px 화면 전체에 사이트와 상담 창을 표시한다`, async ({ page }) => {
 		await page.setViewportSize({ width, height });
-		await page.goto("http://127.0.0.1:8512");
-		const iframe = page.locator('iframe[src$="/app/static/index.html"]');
+		await page.goto("http://127.0.0.1:8512/academy/");
+		const iframe = page.locator('iframe[title="st.iframe"]');
 		const site = iframe.contentFrame();
 		await expect(site.getByRole("heading", { level: 1 })).toContainText("Pilates");
 		await expect(iframe).toHaveCSS("height", height + "px");

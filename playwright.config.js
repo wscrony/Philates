@@ -7,8 +7,9 @@ const streamlit = process.env.STREAMLIT_TEST === "1";
 if (streamlit) {
 	servers.push({
 		command:
-			"python -m streamlit run streamlit_app.py --server.headless=true --server.address=127.0.0.1 --server.port=8512",
-		url: "http://127.0.0.1:8512/_stcore/health",
+			"python -m streamlit run streamlit_app.py --server.headless=true --server.address=127.0.0.1 " +
+			"--server.port=8512 --server.baseUrlPath=academy",
+		url: "http://127.0.0.1:8512/academy/_stcore/health",
 	});
 }
 
