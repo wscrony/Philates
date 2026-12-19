@@ -23,10 +23,10 @@ st.html("""
     """)
 # Resolve from the app's base URL, including the prefix added by Community Cloud.
 guide = st.query_params.get("guide")
-target = "senior.html?v=4" if guide == "senior" else "index.html?v=4"
+target = "senior.html?v=5" if guide == "senior" else "index.html?v=5"
 # Open the selected exercise at the chair setup and safety notes, with playback paused.
 if guide in ("heels", "knee", "march"):
-    target = f"senior.html?v=4&amp;move={guide}#chair"
+    target = f"senior.html?v=5&amp;move={guide}#chair"
 st.iframe(
     f'<meta http-equiv="refresh" content="0;url=./app/static/{target}">',
     height="stretch",

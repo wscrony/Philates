@@ -7,13 +7,13 @@
 		<title>시니어 첫 수업 | 로즈 필라테스 아카데미</title>
 		<meta
 			name="description"
-			content="한국어 음성과 자막이 있는 3D 영상으로 집에서 의자 운동 세 가지를 따라 해 보세요. 리포머 3D 영상, 방문 전 확인할 질문과 큰 글씨 안내장도 있습니다."
+			content="집에서 한국어 설명을 들으며 세 가지 의자 운동을 따라 해 보세요. 리포머 3D 영상, 방문 전 확인할 질문과 큰 글씨 안내장도 있습니다."
 		/>
 		<link rel="icon" href="rose.svg" />
-		<link rel="stylesheet" href="style.css?v=4" />
-		<link rel="stylesheet" href="senior.css?v=4" />
-		<script defer src="common.js?v=4"></script>
-		<script defer src="senior.js?v=4"></script>
+		<link rel="stylesheet" href="style.css?v=5" />
+		<link rel="stylesheet" href="senior.css?v=5" />
+		<script defer src="common.js?v=5"></script>
+		<script defer src="senior.js?v=5"></script>
 	</head>
 	<body class="senior">
 		<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -30,7 +30,7 @@
 		<a class="skip-link" href="#main">본문으로 이동</a>
 		<header class="site-header">
 			<div class="header-inner">
-				<a class="brand" href="index.html?v=4" aria-label="로즈 필라테스 아카데미 홈">
+				<a class="brand" href="index.html?v=5" aria-label="로즈 필라테스 아카데미 홈">
 					<img src="rose.svg" alt="" width="44" height="46" />
 					<span lang="en">
 						Rose
@@ -38,7 +38,7 @@
 					</span>
 				</a>
 				<nav id="navigation" aria-label="주 메뉴">
-					<a href="index.html?v=4">아카데미 홈</a>
+					<a href="index.html?v=5">아카데미 홈</a>
 					<a href="#welcome" aria-current="location">시니어 안내</a>
 					<a href="#chair">의자 동작</a>
 					<a href="#reformer">기구 영상</a>
@@ -68,7 +68,7 @@
 						<p>
 							오랜만에 운동을 시작하시나요?
 							<br />
-							튼튼한 의자 하나면 준비 끝이에요. 한국어 설명을 들으며 1분씩, 3D 영상 속 동작을 천천히 따라 해 보세요.
+							튼튼한 의자 하나만 준비하세요. 한 동작에 1분씩, 한국어 설명을 들으며 천천히 따라 해 보세요.
 						</p>
 						<div class="welcome-actions">
 							<a class="button" href="#chair">
@@ -93,7 +93,6 @@
 							height="1122"
 							fetchpriority="high"
 						/>
-						<figcaption>AI로 만든 수업 예시</figcaption>
 					</figure>
 				</div>
 			</section>
@@ -130,15 +129,15 @@
 								controls
 								playsinline
 								preload="none"
-								poster="videos/heels.webp"
-								src="videos/heels.mp4"
+								poster="videos/heels.webp?v=5"
+								src="videos/heels.mp4?v=5"
 								width="1440"
 								height="1152"
 								aria-label="뒤꿈치 들기 따라하기 영상"
 								aria-describedby="heels-audio"
 							>
 								<track kind="captions" srclang="ko" label="한국어" src="videos/heels.vtt" />
-								동작 순서와 자세는 글과 그림으로도 확인할 수 있어요.
+								동작 순서와 자세는 글과 사진으로도 확인할 수 있어요.
 							</video>
 							<div class="movie-tools" role="group" aria-label="뒤꿈치 들기 영상 조작">
 								<button class="button" data-play>영상 재생</button>
@@ -147,8 +146,12 @@
 							</div>
 							<p class="video-error" role="status"></p>
 							<div class="lesson-info">
-								<span id="heels-audio">한국어 AI 안내 음성 · 한글 자막</span>
-								<a href="videos/heels.mp4" download="로즈-필라테스-뒤꿈치-들기.mp4" aria-label="뒤꿈치 들기 영상 받기">
+								<span id="heels-audio">한국어 음성 · 한글 자막</span>
+								<a
+									href="videos/heels.mp4?v=5"
+									download="로즈-필라테스-뒤꿈치-들기.mp4"
+									aria-label="뒤꿈치 들기 영상 받기"
+								>
 									<svg class="icon" aria-hidden="true"><use href="#download" /></svg>
 									영상 받기
 								</a>
@@ -167,12 +170,12 @@
 								뒤꿈치가 바닥에서 조금만 떨어져도 충분해요.
 							</p>
 							<details class="poses">
-								<summary>두 자세를 그림으로 비교하기</summary>
+								<summary>사진으로 두 자세 비교하기</summary>
 								<figure>
 									<img
-										src="images/seated-heels.svg"
-										width="680"
-										height="412"
+										src="images/seated-heels.webp"
+										width="1440"
+										height="860"
 										alt="두 발을 바닥에 붙인 자세와 발 앞쪽을 그대로 두고 양쪽 뒤꿈치를 든 자세"
 									/>
 									<figcaption>
@@ -190,15 +193,15 @@
 								controls
 								playsinline
 								preload="none"
-								poster="videos/knee.webp"
-								src="videos/knee.mp4"
+								poster="videos/knee.webp?v=5"
+								src="videos/knee.mp4?v=5"
 								width="1440"
 								height="1152"
 								aria-label="한쪽 무릎 펴기 따라하기 영상"
 								aria-describedby="knee-audio"
 							>
 								<track kind="captions" srclang="ko" label="한국어" src="videos/knee.vtt" />
-								동작 순서와 자세는 글과 그림으로도 확인할 수 있어요.
+								동작 순서와 자세는 글과 사진으로도 확인할 수 있어요.
 							</video>
 							<div class="movie-tools" role="group" aria-label="한쪽 무릎 펴기 영상 조작">
 								<button class="button" data-play>영상 재생</button>
@@ -207,9 +210,9 @@
 							</div>
 							<p class="video-error" role="status"></p>
 							<div class="lesson-info">
-								<span id="knee-audio">한국어 AI 안내 음성 · 한글 자막</span>
+								<span id="knee-audio">한국어 음성 · 한글 자막</span>
 								<a
-									href="videos/knee.mp4"
+									href="videos/knee.mp4?v=5"
 									download="로즈-필라테스-한쪽-무릎-펴기.mp4"
 									aria-label="한쪽 무릎 펴기 영상 받기"
 								>
@@ -231,12 +234,12 @@
 								무릎을 편 자세를 오래 유지하지 않고 바로 돌아와요.
 							</p>
 							<details class="poses">
-								<summary>두 자세를 그림으로 비교하기</summary>
+								<summary>사진으로 두 자세 비교하기</summary>
 								<figure>
 									<img
-										src="images/seated-knee.svg"
-										width="680"
-										height="412"
+										src="images/seated-knee.webp"
+										width="1440"
+										height="860"
 										alt="의자에 앉은 채 한쪽 발은 바닥에 두고 다른 쪽 다리를 앞으로 편 모습"
 									/>
 									<figcaption>
@@ -254,15 +257,15 @@
 								controls
 								playsinline
 								preload="none"
-								poster="videos/march.webp"
-								src="videos/march.mp4"
+								poster="videos/march.webp?v=5"
+								src="videos/march.mp4?v=5"
 								width="1440"
 								height="1152"
 								aria-label="발 번갈아 들기 따라하기 영상"
 								aria-describedby="march-audio"
 							>
 								<track kind="captions" srclang="ko" label="한국어" src="videos/march.vtt" />
-								동작 순서와 자세는 글과 그림으로도 확인할 수 있어요.
+								동작 순서와 자세는 글과 사진으로도 확인할 수 있어요.
 							</video>
 							<div class="movie-tools" role="group" aria-label="발 번갈아 들기 영상 조작">
 								<button class="button" data-play>영상 재생</button>
@@ -271,9 +274,9 @@
 							</div>
 							<p class="video-error" role="status"></p>
 							<div class="lesson-info">
-								<span id="march-audio">한국어 AI 안내 음성 · 한글 자막</span>
+								<span id="march-audio">한국어 음성 · 한글 자막</span>
 								<a
-									href="videos/march.mp4"
+									href="videos/march.mp4?v=5"
 									download="로즈-필라테스-발-번갈아-들기.mp4"
 									aria-label="발 번갈아 들기 영상 받기"
 								>
@@ -295,12 +298,12 @@
 								발을 드는 높이를 낮추고 양발을 바닥에 둔 채 잠시 쉬어요.
 							</p>
 							<details class="poses">
-								<summary>두 자세를 그림으로 비교하기</summary>
+								<summary>사진으로 두 자세 비교하기</summary>
 								<figure>
 									<img
-										src="images/seated-march.svg"
-										width="680"
-										height="412"
+										src="images/seated-march.webp"
+										width="1440"
+										height="860"
 										alt="무릎을 구부린 채 한 발을 바닥에서 조금 들어 올린 모습"
 									/>
 									<figcaption>
@@ -436,7 +439,6 @@
 							width="1448"
 							height="1086"
 						/>
-						<figcaption>AI로 만든 상담 예시</figcaption>
 					</figure>
 					<a href="senior-guide.pdf" class="download" download="로즈-필라테스-첫-방문-안내.pdf">
 						<span>
@@ -508,8 +510,11 @@
 		</main>
 		<footer>
 			<div class="wrap">
+				<small class="media-note">
+					운동 시범과 수업·상담 이미지는 연출한 예시입니다. 한국어 해설은 컴퓨터로 합성한 음성입니다.
+				</small>
 				<div class="footer-end">
-					<a href="index.html?v=4">← 로즈 필라테스 아카데미 홈</a>
+					<a href="index.html?v=5">← 로즈 필라테스 아카데미 홈</a>
 					<a href="#welcome" aria-label="맨 위로" class="round">
 						<svg class="icon up" aria-hidden="true"><use href="#arrow" /></svg>
 					</a>

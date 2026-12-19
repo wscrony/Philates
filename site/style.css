@@ -354,17 +354,7 @@ footer :focus-visible {
 	background: var(--paper);
 }
 .invite-photo {
-	position: relative;
 	align-self: stretch;
-}
-.invite-photo small {
-	position: absolute;
-	bottom: 6px;
-	right: 6px;
-	font-size: 13px;
-	background: #fffdfbf2;
-	padding: 4px 8px;
-	border-radius: 3px;
 }
 .senior-invite img {
 	width: 100%;

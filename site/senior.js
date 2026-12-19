@@ -104,7 +104,7 @@ for (const video of videos) {
 	const status = player.querySelector(".video-error");
 	function showVideoError() {
 		status.textContent = player.classList.contains("lesson-player")
-			? "영상을 재생할 수 없어요. 세 단계 설명과 자세 그림을 확인해 주세요."
+			? "영상을 재생할 수 없어요. 세 단계 설명과 자세 사진을 확인해 주세요."
 			: "영상을 재생할 수 없어요. 기구의 움직임을 설명한 글을 확인해 주세요.";
 	}
 	function start() {
@@ -112,6 +112,28 @@ for (const video of videos) {
 		video.play().catch((error) => {
 			if (error.name !== "AbortError") showVideoError();
 		});
+	}
+	// Show the whole pose until the first play. Keep native controls as the no-script fallback.
+	if (player.classList.contains("lesson-player")) {
+		const frame = document.createElement("div");
+		frame.className = "lesson-frame";
+		const cover = document.createElement("button");
+		cover.className = "lesson-cover";
+		cover.setAttribute("aria-label", video.getAttribute("aria-label") + " 재생");
+		cover.setAttribute("aria-controls", video.id);
+		video.before(frame);
+		frame.append(video, cover);
+		video.controls = false;
+		cover.addEventListener("click", start);
+		video.addEventListener(
+			"play",
+			() => {
+				video.controls = true;
+				if (document.activeElement === cover) play.focus({ preventScroll: true });
+				cover.remove();
+			},
+			{ once: true },
+		);
 	}
 	video.addEventListener("error", showVideoError);
 	video.addEventListener("play", () => {

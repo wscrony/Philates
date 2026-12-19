@@ -31,7 +31,15 @@ for (const width of [320, 1440]) {
 	});
 }
 
-test("동작을 고르면 해당 그림과 세 단계 설명만 표시된다", async ({ page }) => {
+test("사진을 가리는 배지 없이 시니어 안내 하단에 제작 정보를 모아 둔다", async ({ page }) => {
+	await page.goto("/");
+	await expect(page.locator(".invite-photo")).toHaveText("");
+	await page.locator(".senior-invite").click();
+	await expect(page.locator("#welcome figcaption, #visit figcaption")).toHaveCount(0);
+	await expect(page.locator("footer .media-note")).toContainText("컴퓨터로 합성한 음성");
+});
+
+test("동작을 고르면 해당 자세 사진과 세 단계 설명만 표시된다", async ({ page }) => {
 	await page.goto("/senior.html#chair");
 	await expect(page.locator("#heels")).toBeVisible();
 	for (const id of ["knee", "march", "heels"]) {
@@ -41,9 +49,11 @@ test("동작을 고르면 해당 그림과 세 단계 설명만 표시된다", a
 		await expect(page.locator('.move-options [aria-pressed="true"]')).toHaveCount(1);
 		const active = page.locator("#movement article:visible");
 		await expect(active).toHaveAttribute("id", id);
-		await active.locator(".poses summary").click();
+		await active.getByText("사진으로 두 자세 비교하기", { exact: true }).click();
 		await expect(active.locator("img")).toBeVisible();
-		await expect(active.locator("img")).toHaveJSProperty("naturalWidth", 680);
+		await expect(active.locator("img")).toHaveAttribute("src", `images/seated-${id}.webp`);
+		await expect(active.locator("img")).toHaveJSProperty("naturalWidth", 1440);
+		await expect(active.locator("img")).toHaveJSProperty("naturalHeight", 860);
 		await expect(active.locator("li")).toHaveCount(3);
 	}
 });
@@ -59,12 +69,13 @@ test("동작별로 음성과 한국어 자막이 있는 영상을 직접 재생�
 		}
 		const lesson = page.locator(`#${id}`);
 		const video = lesson.locator("video");
-		await expect(lesson.locator(".lesson-info")).toContainText("한국어 AI 안내 음성");
+		await expect(lesson.locator(".lesson-info")).toContainText("한국어 음성 · 한글 자막");
 		await expect(video).toHaveJSProperty("autoplay", false);
 		await expect(video).toHaveJSProperty("paused", true);
 		await expect(video).toHaveAttribute("preload", "none");
-		await expect(video).toHaveAttribute("poster", `videos/${id}.webp`);
-		await expect(lesson.locator("a[download]")).toHaveAttribute("href", `videos/${id}.mp4`);
+		await expect(video).toHaveAttribute("poster", `videos/${id}.webp?v=5`);
+		await expect(video).toHaveAttribute("src", `videos/${id}.mp4?v=5`);
+		await expect(lesson.locator("a[download]")).toHaveAttribute("href", `videos/${id}.mp4?v=5`);
 		await lesson.locator("[data-play]").click();
 		await expect.poll(() => video.evaluate((el) => el.currentTime)).toBeGreaterThan(0);
 		expect(await video.evaluate((el) => el.duration)).toBeGreaterThan(30);
@@ -77,6 +88,21 @@ test("동작별로 음성과 한국어 자막이 있는 영상을 직접 재생�
 		await expect.poll(() => captions.evaluate((el) => el.track.cues?.length ?? 0)).toBeGreaterThan(0);
 		previous = video;
 	}
+});
+
+test("미리보기에서는 발을 가리지 않고 재생 후 기본 영상 조작을 제공한다", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto("/senior.html?move=knee#chair");
+	const cover = page.getByRole("button", { name: "한쪽 무릎 펴기 따라하기 영상 재생" });
+	const video = page.locator("#knee-video");
+	await expect(video).toHaveJSProperty("controls", false);
+	await cover.press("Enter");
+	await expect(cover).toHaveCount(0);
+	await expect(video).toHaveJSProperty("controls", true);
+	await expect.poll(() => video.evaluate((el) => el.currentTime)).toBeGreaterThan(0);
+	await expect(page.locator("#knee [data-play]")).toBeFocused();
+	await page.keyboard.press("Space");
+	await expect(video).toHaveJSProperty("paused", true);
 });
 
 test("의자 운동의 느린 재생과 다시 시작이 작동하고 리포머 영상과 동시에 재생되지 않는다", async ({ page }) => {
@@ -186,7 +212,7 @@ test("Streamlit 시니어 바로가기에서 안내 페이지와 PDF가 열린�
 	await page.goto("http://127.0.0.1:8512/academy/?guide=senior#chair");
 	const site = page.frameLocator('iframe[title="st.iframe"]');
 	await expect(site.locator("#welcome-title")).toContainText("시니어");
-	await expect(site.locator("#heels img")).toHaveJSProperty("naturalWidth", 680);
+	await expect(site.locator("#heels img")).toHaveJSProperty("naturalWidth", 1440);
 	const url = await site.locator("#visit a[download]").evaluate((link) => link.href);
 	const response = await page.request.get(url);
 	expect(response.ok()).toBe(true);

@@ -74,16 +74,6 @@
 	width: 100%;
 	height: auto;
 }
-.senior :is(.welcome-inner, .takeaway) figcaption {
-	position: absolute;
-	bottom: 10px;
-	right: 10px;
-	padding: 5px 10px;
-	font-size: 14px;
-	color: #493833;
-	background: #fffdfbf2;
-	border-radius: 3px;
-}
 
 /* Welcome */
 #welcome,
@@ -206,6 +196,37 @@
 .lesson-player video {
 	aspect-ratio: 5 / 4;
 }
+.lesson-frame {
+	position: relative;
+	overflow: hidden;
+	border-radius: 8px;
+}
+.lesson-cover {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	padding-left: 10%;
+	background: transparent;
+}
+.lesson-cover::before {
+	content: "";
+	display: block;
+	width: clamp(52px, 16%, 80px);
+	aspect-ratio: 1;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	background: var(--wine)
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='white' d='M10 5 27 16 10 27Z'/%3E%3C/svg%3E")
+		center / 52% no-repeat;
+	box-shadow: 0 4px 18px #38122330;
+}
+.lesson-cover:focus-visible {
+	outline-offset: -4px;
+}
+.lesson-cover:hover::before {
+	background-color: #502537;
+}
 .large-captions {
 	display: none;
 }
@@ -267,6 +288,7 @@
 #movement figcaption {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
+	padding-top: 14px;
 	text-align: center;
 	font-size: var(--control);
 	color: var(--wine);
@@ -408,6 +430,12 @@
 }
 .draft > p:last-child {
 	margin-top: 20px;
+}
+.media-note {
+	display: block;
+	padding-block: 24px;
+	font-size: calc(var(--control) - 1px);
+	line-height: 1.65;
 }
 
 @media (max-width: 1170px) {

@@ -73,9 +73,9 @@ python -m streamlit run streamlit_app.py
   직접 재생하거나 절반 속도로 볼 수 있습니다. 기구는 설명용 모형입니다.
 - **방문 준비**에서는 본인 또는 가족이 의자 사용, 진행 속도, 휴식, 건물 접근, 동행에 관한 질문을 고를 수 있습니다.
   이 항목은 상담 전 확인 사항입니다. 준비표의 QR 코드는 시니어 안내 바로가기와 연결되므로 배포 주소를 바꾸면 준비표도 수정하세요.
-- 두 인물 이미지는 AI로 만든 수업·상담 예시입니다. 실제 회원의 사진이나 후기로 사용하지 않습니다.
+- 수업과 상담에 등장하는 시니어는 연출을 위해 만든 가상의 인물입니다. 실제 회원의 사진이나 후기로 사용하지 않습니다.
 
-### 집에서 따라 하는 3D 의자 운동
+### 집에서 따라 하는 의자 운동
 
 | 운동별 바로가기 | 영상 길이 | 영상 속 반복 횟수 | 내려받기 |
 | --- | --- | --- | --- |
@@ -83,8 +83,10 @@ python -m streamlit run streamlit_app.py
 | [한쪽 무릎 펴기](https://rose-philatex.streamlit.app/?guide=knee) | 1분 06초 | 양쪽 각 2회 | [MP4](site/videos/knee.mp4) |
 | [발 번갈아 들기](https://rose-philatex.streamlit.app/?guide=march) | 1분 05초 | 양쪽 각 2회 | [MP4](site/videos/march.mp4) |
 
-영상은 직접 제작한 3D 인물이 시범을 보이며, 로즈 코치의 수업을 떠올리며 쓴 대본을
-[Supertonic 3](https://huggingface.co/Supertone/supertonic-3)의 한국어 AI 합성 음성으로 읽습니다.
+세 영상은 같은 실사풍 시니어 인물과 스튜디오를 사용합니다. 실사풍 이미지를 3차원 인체 모형에 입혀
+무릎, 발목, 발 앞쪽의 움직임을 구현했습니다. ‘사진으로 두 자세 비교하기’를 열면 시작 자세와 움직인 자세를 나란히 볼 수 있습니다.
+
+로즈 코치의 수업을 떠올리며 쓴 대본을 [Supertonic 3](https://huggingface.co/Supertone/supertonic-3)의 한국어 합성 음성으로 읽습니다.
 코치의 목소리를 녹음하거나 복제하지 않았습니다. 영상 자체에 음성과 자막이 들어 있어 내려받은 파일만으로도 따라 할 수 있습니다.
 ‘주의사항과 동작 설명 듣기’는 별도로 기기의 한국어 읽기 기능을 사용합니다.
 
@@ -98,6 +100,7 @@ python -m streamlit run streamlit_app.py
 | 시니어 안내, 동작, 문의 항목 | [site/senior.html](site/senior.html) |
 | 시니어 화면과 음성, 영상, 문의 문구 | [site/senior.css](site/senior.css), [site/senior.js](site/senior.js) |
 | 의자 운동별 영상, 미리보기 이미지, 큰 글씨용 한글 자막 | [site/videos](site/videos) 안의 같은 이름을 가진 MP4, WebP, VTT 파일 |
+| 두 자세 비교 이미지 | [site/images](site/images) 안의 `seated-*.webp` 파일 |
 | 색상, 타이포그래피, 모바일 사진 배치 | [site/style.css](site/style.css) |
 | 웹용 사진과 로고 | [site/images](site/images), [site/rose.svg](site/rose.svg) |
 
