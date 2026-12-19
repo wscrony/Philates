@@ -1,5 +1,35 @@
 import { expect, test } from "@playwright/test";
 
+for (const id of ["heels", "knee", "march"]) {
+	test(`Streamlit에서 ${id} 바로가기로 준비 안내와 해당 영상을 열고 재생한다`, async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.goto(`http://127.0.0.1:8512/academy/?guide=${id}`);
+		const site = page.frameLocator('iframe[title="st.iframe"]');
+		await expect(site.locator(".chair-setup")).toBeInViewport();
+		const lesson = site.locator(`#${id}`);
+		await expect(lesson).toBeVisible();
+		const video = lesson.locator("video");
+		await expect(video).toHaveJSProperty("paused", true);
+		await lesson.locator("[data-play]").click();
+		await expect.poll(() => video.evaluate((el) => el.currentTime)).toBeGreaterThan(0);
+		await expect(video).toHaveJSProperty("videoWidth", 1440);
+		await expect(video).toHaveJSProperty("videoHeight", 1152);
+		await video.evaluate((el) => {
+			el.textTracks[0].mode = "hidden";
+			el.currentTime = 28;
+		});
+		await expect.poll(() => video.evaluate((el) => el.textTracks[0].cues?.length ?? 0)).toBeGreaterThanOrEqual(16);
+		await expect.poll(() => video.evaluate((el) => el.currentTime)).toBeGreaterThan(28);
+		await lesson.locator("[data-restart]").click();
+		await expect.poll(() => video.evaluate((el) => el.currentTime)).toBeLessThan(2);
+		const pending = page.waitForEvent("download");
+		await lesson.locator("a[download]").click();
+		const file = await pending;
+		expect(file.suggestedFilename()).toMatch(/\.mp4$/);
+		expect(await file.failure()).toBeNull();
+	});
+}
+
 for (const [width, height] of [
 	[1440, 900],
 	[390, 844],

@@ -41,9 +41,86 @@ test("동작을 고르면 해당 그림과 세 단계 설명만 표시된다", a
 		await expect(page.locator('.move-options [aria-pressed="true"]')).toHaveCount(1);
 		const active = page.locator("#movement article:visible");
 		await expect(active).toHaveAttribute("id", id);
+		await active.locator(".poses summary").click();
+		await expect(active.locator("img")).toBeVisible();
 		await expect(active.locator("img")).toHaveJSProperty("naturalWidth", 680);
 		await expect(active.locator("li")).toHaveCount(3);
 	}
+});
+
+test("동작별로 음성과 한국어 자막이 있는 영상을 직접 재생하고 동작을 바꾸면 이전 영상이 멈춘다", async ({ page }) => {
+	await page.goto("/senior.html");
+	await page.getByRole("link", { name: "의자 운동 따라하기" }).click();
+	let previous;
+	for (const id of ["heels", "knee", "march"]) {
+		if (previous) {
+			await page.locator(`.move-options [aria-controls="${id}"]`).click();
+			await expect(previous).toHaveJSProperty("paused", true);
+		}
+		const lesson = page.locator(`#${id}`);
+		const video = lesson.locator("video");
+		await expect(lesson.locator(".lesson-info")).toContainText("한국어 AI 안내 음성");
+		await expect(video).toHaveJSProperty("autoplay", false);
+		await expect(video).toHaveJSProperty("paused", true);
+		await expect(video).toHaveAttribute("preload", "none");
+		await expect(video).toHaveAttribute("poster", `videos/${id}.webp`);
+		await expect(lesson.locator("a[download]")).toHaveAttribute("href", `videos/${id}.mp4`);
+		await lesson.locator("[data-play]").click();
+		await expect.poll(() => video.evaluate((el) => el.currentTime)).toBeGreaterThan(0);
+		expect(await video.evaluate((el) => el.duration)).toBeGreaterThan(30);
+		expect(await video.evaluate((el) => el.captureStream().getAudioTracks().length)).toBeGreaterThan(0);
+		const captions = video.locator('track[kind="captions"][srclang="ko"]');
+		await expect(captions).toHaveJSProperty("default", false);
+		await captions.evaluate((el) => {
+			el.track.mode = "hidden";
+		});
+		await expect.poll(() => captions.evaluate((el) => el.track.cues?.length ?? 0)).toBeGreaterThan(0);
+		previous = video;
+	}
+});
+
+test("의자 운동의 느린 재생과 다시 시작이 작동하고 리포머 영상과 동시에 재생되지 않는다", async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 720 });
+	await page.goto("/senior.html#chair");
+	const video = page.locator("#heels-video");
+	const play = page.locator("#heels [data-play]");
+	const slow = page.locator("#heels [data-slow]");
+	await slow.click();
+	await expect(slow).toHaveAttribute("aria-pressed", "true");
+	await play.click();
+	await expect.poll(() => video.evaluate((el) => el.currentTime)).toBeGreaterThan(0);
+	await expect(video).toHaveJSProperty("playbackRate", 0.75);
+	await slow.click();
+	await expect(video).toHaveJSProperty("playbackRate", 1);
+	// Python's static preview does not support byte ranges. Let it play before rewinding.
+	await expect.poll(() => video.evaluate((el) => el.currentTime)).toBeGreaterThan(1.5);
+	await play.click();
+	await expect(video).toHaveJSProperty("paused", true);
+	await page.locator("#heels [data-restart]").click();
+	await expect(video).toHaveJSProperty("paused", false);
+	await expect.poll(() => video.evaluate((el) => el.currentTime)).toBeLessThan(1);
+	await page.locator("#film-play").click();
+	await expect(video).toHaveJSProperty("paused", true);
+	// Wait for the reformer's first frame before resuming through the native video API.
+	await expect.poll(() => page.locator("#film").evaluate((el) => el.currentTime)).toBeGreaterThan(0);
+	await video.evaluate((el) => el.play());
+	await expect(video).toHaveJSProperty("paused", false);
+	await expect(page.locator("#film")).toHaveJSProperty("paused", true);
+});
+
+test("큰 글씨를 켜면 영상 밖에도 음성과 맞는 큰 자막이 표시된다", async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 720 });
+	await page.goto("/senior.html?move=knee#chair");
+	const panel = page.locator("#knee .large-captions");
+	await expect(panel).toBeHidden();
+	await page.locator("#text-size").click();
+	await expect(panel).toBeVisible();
+	await page.locator("#knee [data-play]").click();
+	await expect(panel).toContainText("한쪽씩 무릎을 펴");
+	await page.locator("#knee [data-play]").click();
+	await expect(panel).toContainText("한쪽씩 무릎을 펴");
+	await page.locator("#text-size").click();
+	await expect(panel).toBeHidden();
 });
 
 test("리포머 영상은 직접 재생하고 절반 속도와 보통 속도를 전환할 수 있다", async ({ page }) => {
@@ -144,6 +221,11 @@ test("음성은 주의사항과 선택한 동작만 읽고 다른 동작을 고�
 	expect(narration).not.toMatch(/뒤꿈치 들기|무릎 펴기|수강료/);
 	await expect(button).toContainText("듣기");
 	await button.click();
+	await page.locator("#march [data-play]").click();
+	await expect(button).toContainText("듣기");
+	await expect(page.locator("#march-video")).toHaveJSProperty("paused", false);
+	await button.click();
+	await expect(page.locator("#march-video")).toHaveJSProperty("paused", true);
 	await page.locator('[aria-controls="heels"]').click();
 	await expect(button).toContainText("듣기");
 	expect(await page.evaluate(() => window.currentLine)).toBeNull();
