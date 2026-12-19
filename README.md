@@ -1,6 +1,6 @@
 # Rose Pilates Academy
 
-[로즈 필라테스 아카데미](https://philates-e4ectawdrmvgqmztjbbbjm.streamlit.app/)는
+[로즈 필라테스 아카데미](https://rose-philatex.streamlit.app/)는
 로즈 코치의 일대일·듀엣 레슨과 지도자 과정을 소개하는 한국어 웹사이트입니다.
 [모바일 첫 화면](docs/mobile.webp) · [첫 수업 안내](docs/first-lesson.webp) · [지도자 과정](docs/training.webp)
 
@@ -26,6 +26,7 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory site
 | Repository | `wscrony/Philates` |
 | Branch | `main` |
 | Main file path | `streamlit_app.py` |
+| App URL | [rose-philatex.streamlit.app](https://rose-philatex.streamlit.app/) |
 
 [Streamlit 배포 안내](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)에 따라
 App URL은 기본값을 유지하거나 사용 가능한 이름을 지정할 수 있습니다.

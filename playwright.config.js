@@ -16,6 +16,8 @@ if (streamlit) {
 export default defineConfig({
 	testDir: "tests",
 	testIgnore: streamlit ? [] : ["**/streamlit.spec.js"],
+	// Avoid resetting parallel asset requests on the local Python preview server.
+	workers: 1,
 	use: {
 		baseURL,
 		channel: process.env.BROWSER_CHANNEL || "chrome",
