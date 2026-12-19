@@ -19,7 +19,7 @@ for (const [width, height] of [
 			await site.locator("#menu-toggle").click();
 			await site.locator('#navigation a[href="#programs"]').click();
 		} else {
-			await site.locator(".hero-content .button").click();
+			await site.locator('.hero-content a[href="#programs"]').click();
 		}
 		await expect(site.locator("#programs")).toBeInViewport();
 		await site.locator('[data-program="duet"]').click();

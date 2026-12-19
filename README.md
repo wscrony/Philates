@@ -46,6 +46,7 @@ python -m streamlit run streamlit_app.py
 ## 사이트 구성
 
 - **홈과 코치 소개**에서 사진을 넘기고 일상 동작을 수업에 어떻게 활용하는지 읽어 볼 수 있습니다.
+- **시니어 첫 수업**에서 의자에 앉은 자세로 할 수 있는 세 동작과 3D 기구 영상을 살펴봅니다.
 - **프로그램**에서 프라이빗 레슨, 듀엣 레슨, 지도자 과정의 추천 대상과 세 단계 수업 예시를 비교합니다.
 - **첫 수업**에서 방문 전 준비물, 수업 진행 예시와 수업 후 세 줄 기록을 확인합니다.
 - **스튜디오**에서 체어, 리포머, 래더 배럴을 선택하면 기구 사진, 작동 원리와 동작 예시가 바뀝니다.
@@ -57,12 +58,30 @@ python -m streamlit run streamlit_app.py
 수강료, 시간표, 주소, 수료 기준과 자격증 발급 여부는 운영자가 확인한 뒤 반영해야 합니다.
 상담 문구는 브라우저 안에서 작성되며 서버에 저장하거나 전송하지 않습니다. 예약과 결제 기능도 포함하지 않았습니다.
 
+## 시니어 첫 수업
+
+[시니어 안내 바로가기](https://rose-philatex.streamlit.app/?guide=senior) ·
+[첫 방문 준비표](site/senior-guide.pdf) · [기구 영상](site/images/reformer.mp4) · [모바일 화면](docs/senior-mobile.webp)
+
+![시니어 첫 수업 안내 화면](docs/senior.webp)
+
+- **큰 글씨**를 누르면 두 페이지 모두 글자가 커집니다. 브라우저가 저장을 허용하면 다음 방문에도 설정을 유지합니다.
+- **의자 동작**에서는 준비 자세와 주의사항을 먼저 확인하세요. 기기의 한국어 음성 기능으로 선택한 동작을 들을 수 있습니다.
+- **기구 영상**은 리포머의 받침판과 스프링이 움직이는 모습을 보여 주는 14초짜리 무음 3D 영상입니다.
+  직접 재생하거나 절반 속도로 볼 수 있습니다. 기구는 설명용 모형입니다.
+- **방문 준비**에서는 본인 또는 가족이 의자 사용, 진행 속도, 휴식, 건물 접근, 동행에 관한 질문을 고를 수 있습니다.
+  이 항목은 상담 전 확인 사항입니다. 준비표의 QR 코드는 시니어 안내 바로가기와 연결되므로 배포 주소를 바꾸면 준비표도 수정하세요.
+- 두 인물 이미지는 AI로 만든 수업·상담 예시입니다. 실제 회원의 사진이나 후기로 사용하지 않습니다.
+
 ## 콘텐츠 수정
 
 | 수정할 내용 | 파일 |
 | --- | --- |
 | 코치 소개, 프로그램 이름, 첫 수업, 기구 설명, 지도자 실습, 자주 묻는 질문 | [site/index.html](site/index.html) |
 | 과정별 상세 안내, 상담 문구, 화면 동작 | [site/app.js](site/app.js) |
+| 공통 메뉴, 큰 글씨, 문구 복사 | [site/common.js](site/common.js) |
+| 시니어 안내, 동작, 문의 항목 | [site/senior.html](site/senior.html) |
+| 시니어 화면과 음성, 영상, 문의 문구 | [site/senior.css](site/senior.css), [site/senior.js](site/senior.js) |
 | 색상, 타이포그래피, 모바일 사진 배치 | [site/style.css](site/style.css) |
 | 웹용 사진과 로고 | [site/images](site/images), [site/rose.svg](site/rose.svg) |
 
@@ -75,6 +94,13 @@ python -m streamlit run streamlit_app.py
 - [BASI Pilates](https://www.basipilates.com/education/mat-reformer/)의 교육 과정 안내를 참고해 동작 관찰과 지도 실습을 구분했습니다.
 - Balanced Body의 [리포머](https://www.pilates.com/ultimate-guide-to-the-pilates-reformer/)와
   [래더 배럴](https://www.pilates.com/products/pilates-ladder-barrel/) 안내를 참고해 기구의 구조를 설명했습니다.
+- [Pilates Anytime](https://www.pilatesanytime.com/class-view/1499/video/Pilates-Chair-Exercises-for-Seniors-by-Sherri-Betz)과
+  [Merrithew](https://www.merrithew.com/instructor-training/courses-workshops/1710_stott-pilates-stability-chair-for-the-older-adult)를 참고해
+  바닥에 앉는 동작이 부담스러운 분들을 위한 쉬운 방법과 수업 예시를 구성했습니다.
+- 일반 의자 준비, 움직임과 주의사항은 영국 NHS의 [앉아서 하는 운동](https://www.nhs.uk/live-well/exercise/sitting-exercises/),
+  [의자 운동 예시](https://www.nth.nhs.uk/resources/chair-exercises/),
+  [의자 필라테스 안전 안내](https://www.nhs.uk/live-well/exercise/pilates-and-yoga/chair-based-pilates-exercise-video/)를 참고했습니다.
+- [W3C 고령 사용자를 위한 접근성 안내](https://www.w3.org/WAI/older-users/developing/)를 참고해 글씨와 조작 영역을 키웠습니다.
 
 ## 개발과 테스트
 
