@@ -1,0 +1,6 @@
+.DS_Store
+/Screenshot*.png
+/node_modules/
+/playwright-report/
+/test-results/
+/preview/

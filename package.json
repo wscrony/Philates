@@ -1,0 +1,19 @@
+{
+	"name": "rose-pilates-academy",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"dev": "python3 -m http.server 4173 --bind 127.0.0.1 --directory site",
+		"test": "playwright test",
+		"format": "prettier --write 'site/*.{html,css,js}' 'tests/*.js' playwright.config.js package.json"
+	},
+	"prettier": {
+		"useTabs": true,
+		"printWidth": 120,
+		"htmlWhitespaceSensitivity": "ignore"
+	},
+	"devDependencies": {
+		"@playwright/test": "1.66.1",
+		"prettier": "3.10.3"
+	}
+}

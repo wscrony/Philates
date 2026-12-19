@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ko">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#f9f6f3" />
+		<title>로즈 필라테스 아카데미 | Rose Pilates Academy</title>
+		<meta
+			name="description"
+			content="로즈 코치와 함께하는 필라테스. 개인 레슨과 듀엣 레슨, 지도자 과정의 차이를 살펴보고 나에게 맞는 수업을 찾아보세요."
+		/>
+		<link rel="icon" href="rose.svg" />
+		<link
+			rel="preload"
+			href="fonts/cormorant-garamond-latin-wght-normal.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link
+			rel="preload"
+			href="fonts/cormorant-garamond-latin-wght-italic.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link rel="stylesheet" href="style.css" />
+		<script defer src="app.js"></script>
+	</head>
+	<body>
+		<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+			<symbol id="diagonal" viewBox="0 0 24 24">
+				<path d="M4.5 19.5 19 5M5 5h14v14" />
+			</symbol>
+			<symbol id="arrow" viewBox="0 0 24 24">
+				<path d="M2 12h19m-7-7 7 7-7 7" />
+			</symbol>
+			<symbol id="close" viewBox="0 0 24 24">
+				<path d="M4 4l16 16M4 20 20 4" />
+			</symbol>
+		</svg>
+		<a class="skip-link" href="#main">본문으로 이동</a>
+		<header class="site-header">
+			<div class="header-inner">
+				<a class="brand" href="#home" aria-label="로즈 필라테스 아카데미 홈">
+					<img src="rose.svg" alt="" width="44" height="46" />
+					<span lang="en">
+						Rose
+						<small>Pilates Academy</small>
+					</span>
+				</a>
+				<nav id="navigation" aria-label="주 메뉴">
+					<a href="#home" aria-current="location">홈</a>
+					<a href="#about">로즈 코치</a>
+					<a href="#programs">프로그램</a>
+					<a href="#studio">스튜디오</a>
+					<a href="#faq">자주 묻는 질문</a>
+				</nav>
+				<div class="header-actions">
+					<button class="contact-link" data-consult>
+						상담 문의
+						<svg class="icon" aria-hidden="true"><use href="#diagonal" /></svg>
+					</button>
+					<button id="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="메뉴 열기">
+						<span></span>
+						<span></span>
+					</button>
+				</div>
+			</div>
+		</header>
+		<main id="main">
+			<section id="home" class="hero" aria-label="로즈 필라테스 아카데미">
+				<div
+					class="hero-gallery"
+					aria-label="로즈 코치의 필라테스 동작"
+					role="group"
+					aria-roledescription="슬라이드 쇼"
+				>
+					<div data-slide aria-hidden="false">
+						<img
+							src="images/rose.webp"
+							alt="체어에 앉아 한쪽 팔을 위로 길게 뻗은 로즈 코치"
+							fetchpriority="high"
+							width="1830"
+							height="1576"
+						/>
+					</div>
+					<div data-slide aria-hidden="true">
+						<img src="images/chair.webp" alt="체어에서 옆구리를 늘이는 로즈 코치" width="1070" height="1576" />
+					</div>
+					<div data-slide aria-hidden="true">
+						<img
+							src="images/barrel.webp"
+							alt="래더 배럴에 앉아 양손으로 공을 들어 올린 로즈 코치"
+							width="992"
+							height="1588"
+						/>
+					</div>
+				</div>
+				<div class="hero-content">
+					<p class="overline" lang="en">Rose Pilates Academy</p>
+					<h1 lang="en">
+						Pilates
+						<span>
+							<i>with</i>
+							<em>Rose</em>
+						</span>
+					</h1>
+					<p class="intro">
+						내 몸을 이해하고 움직임의 깊이를 더하는
+						<br />
+						로즈 코치의 필라테스 아카데미
+					</p>
+					<a class="button" href="#programs">
+						프로그램 둘러보기
+						<svg class="wide-arrow" viewBox="0 0 32 18" aria-hidden="true"><path d="M1 9h29m-8-8 8 8-8 8" /></svg>
+					</a>
+				</div>
+				<div class="slide-controls">
+					<button class="round" id="hero-prev" aria-label="이전 사진">
+						<svg class="icon reverse" aria-hidden="true"><use href="#arrow" /></svg>
+					</button>
+					<button class="round" id="hero-next" aria-label="다음 사진">
+						<svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+					</button>
+					<div class="counter" aria-hidden="true">
+						<span id="current-slide">01</span>
+						<span class="progress"></span>
+						<span>03</span>
+					</div>
+					<span id="slide-announcement" class="sr-only" aria-live="polite"></span>
+				</div>
+				<a class="explore" href="#about" aria-label="로즈 코치 소개로 이동">
+					<svg viewBox="0 0 110 110" aria-hidden="true">
+						<defs><path id="circle" d="M55 55m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0" /></defs>
+						<text>
+							<textPath href="#circle" textLength="269">SCROLL TO EXPLORE　✳　SCROLL TO EXPLORE　✳　</textPath>
+						</text>
+						<path d="M55 36v38m-11-12 11 12 11-12" fill="none" stroke="currentColor" stroke-width="1.3" />
+					</svg>
+				</a>
+			</section>
+
+			<section id="about" class="section wrap about" aria-labelledby="coach-title">
+				<div class="portrait">
+					<img
+						src="images/chair.webp"
+						alt="체어의 페달을 누르며 옆으로 몸을 기울이는 로즈 코치"
+						width="1070"
+						height="1576"
+						loading="lazy"
+					/>
+				</div>
+				<div class="about-copy">
+					<p class="overline" lang="en">Meet your coach</p>
+					<h2 id="coach-title">
+						안녕하세요,
+						<br />
+						로즈 코치입니다.
+					</h2>
+					<p>
+						같은 동작을 해도 누군가는 어깨에 힘이 들어가고, 누군가는 숨을 잠시 멈춰요. 수업은 그 작은 차이를 함께
+						살펴보는 데서 시작합니다.
+					</p>
+					<p>
+						발을 놓는 위치를 조금 바꾸거나 숨을 내쉬는 시간을 늘려 보세요. 내 몸에서 무엇이 달라졌는지 스스로 느낄 수
+						있도록 곁에서 안내할게요.
+					</p>
+					<span class="signature" lang="en">Rose</span>
+				</div>
+			</section>
+
+			<section id="programs" class="section programs" aria-labelledby="program-title">
+				<div class="wrap">
+					<p class="overline" lang="en">Our programs</p>
+					<h2 id="program-title">프로그램</h2>
+					<div class="program-grid">
+						<button data-program="private" aria-haspopup="dialog">
+							<span class="photo">
+								<img loading="lazy" src="images/lesson.webp" alt="" width="1168" height="1552" />
+							</span>
+							<span class="program-name">
+								프라이빗 레슨
+								<svg class="icon" aria-hidden="true"><use href="#diagonal" /></svg>
+							</span>
+							<span class="description">움직임을 세심히 살피는 일대일 수업</span>
+						</button>
+						<button data-program="duet" aria-haspopup="dialog">
+							<span class="photo">
+								<img loading="lazy" src="images/barrel.webp" alt="" width="992" height="1588" />
+							</span>
+							<span class="program-name">
+								듀엣 레슨
+								<svg class="icon" aria-hidden="true"><use href="#diagonal" /></svg>
+							</span>
+							<span class="description">친구나 가족과 함께 배우는 두 사람의 수업</span>
+						</button>
+						<button data-program="training" aria-haspopup="dialog">
+							<span class="photo">
+								<img loading="lazy" src="images/tower.webp" alt="" width="1922" height="1568" />
+							</span>
+							<span class="program-name">
+								지도자 과정
+								<svg class="icon" aria-hidden="true"><use href="#diagonal" /></svg>
+							</span>
+							<span class="description">동작의 원리를 익히고 가르치는 연습</span>
+						</button>
+					</div>
+				</div>
+			</section>
+
+			<section id="studio" class="section wrap studio" aria-labelledby="studio-title">
+				<div class="studio-copy">
+					<p class="overline" lang="en">Inside the studio</p>
+					<h2 id="studio-title">스튜디오 둘러보기</h2>
+					<div class="equipment">
+						<details name="apparatus" open>
+							<summary>
+								체어
+								<span lang="en">Chair</span>
+							</summary>
+							<p>
+								스프링이 달린 페달을 손이나 발로 눌러 봅니다. 페달이 천천히 올라오는 동안 몸의 중심을 유지하는 연습을
+								해요.
+							</p>
+						</details>
+						<details name="apparatus">
+							<summary>
+								리포머
+								<span lang="en">Reformer</span>
+							</summary>
+							<p>
+								레일 위에서 움직이는 발판에 몸을 싣고 밀고 당기는 기구예요. 스프링의 저항을 달리하며 다리와 몸통의
+								움직임을 연결합니다.
+							</p>
+						</details>
+						<details name="apparatus">
+							<summary>
+								래더 배럴
+								<span lang="en">Ladder Barrel</span>
+							</summary>
+							<p>
+								둥근 곡면과 사다리가 몸을 받쳐 줍니다. 곡선을 따라 등을 펴고 옆구리를 늘이며 척추가 움직이는 방향을 느껴
+								봅니다.
+							</p>
+						</details>
+					</div>
+				</div>
+				<div class="studio-photos">
+					<img loading="lazy" src="images/rose.webp" alt="스프링 페달이 달린 체어" width="1830" height="1576" />
+					<img loading="lazy" src="images/tower.webp" alt="타워가 결합된 리포머" width="1922" height="1568" hidden />
+					<img
+						loading="lazy"
+						src="images/barrel.webp"
+						alt="나무 사다리와 곡면 받침으로 구성된 래더 배럴"
+						width="992"
+						height="1588"
+						hidden
+					/>
+				</div>
+			</section>
+
+			<section id="faq" class="section wrap faq" aria-labelledby="faq-title">
+				<div>
+					<p class="overline" lang="en">FAQ</p>
+					<h2 id="faq-title">자주 묻는 질문</h2>
+				</div>
+				<div class="questions">
+					<details>
+						<summary>필라테스가 처음인데 어떤 수업이 좋을까요?</summary>
+						<p>
+							혼자서 천천히 기구 사용법부터 익히고 싶다면 프라이빗 레슨을, 가까운 분과 함께 시작하고 싶다면 듀엣 레슨을
+							추천해요.
+						</p>
+					</details>
+					<details>
+						<summary>첫 수업에는 무엇을 준비하면 되나요?</summary>
+						<p>
+							움직임이 편하고 기구에 걸리지 않는 운동복과 미끄럼 방지 양말을 준비해 주세요. 머리가 길다면 머리끈도 챙겨
+							주세요.
+						</p>
+					</details>
+					<details>
+						<summary>지도자 과정에서는 무엇을 배우나요?</summary>
+						<p>
+							직접 기구를 사용하며 동작의 원리를 익힌 다음, 다른 사람의 움직임을 관찰하고 알기 쉬운 말로 동작을 설명하는
+							연습을 합니다.
+						</p>
+					</details>
+					<details>
+						<summary>수강료와 가능한 시간을 어떻게 확인하나요?</summary>
+						<p>
+							관심 프로그램과 원하는 시간대를 담아 상담 문구를 작성해 보세요. 작성한 문구를 복사해 코치에게 전달하면
+							일정과 비용을 문의할 수 있어요.
+						</p>
+						<button class="text-link" data-consult>
+							상담 문구 작성하기
+							<svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+						</button>
+					</details>
+				</div>
+			</section>
+		</main>
+		<footer>
+			<div class="wrap">
+				<div class="invitation">
+					<h2>첫 수업을 함께 준비해요.</h2>
+					<button class="button" data-consult>
+						상담 문의
+						<svg class="icon" aria-hidden="true"><use href="#diagonal" /></svg>
+					</button>
+				</div>
+				<div class="footer-end">
+					<small lang="en">© Rose Pilates Academy</small>
+					<a href="#home" aria-label="맨 위로" class="round">
+						<svg class="icon up" aria-hidden="true"><use href="#arrow" /></svg>
+					</a>
+				</div>
+			</div>
+		</footer>
+		<dialog id="program-dialog" aria-labelledby="selected-title">
+			<div class="panel">
+				<button class="round dismiss" aria-label="닫기">
+					<svg class="icon" aria-hidden="true"><use href="#close" /></svg>
+				</button>
+				<p class="overline" lang="en" id="selected-label"></p>
+				<h2 id="selected-title"></h2>
+				<dl>
+					<dt>추천 대상</dt>
+					<dd id="audience"></dd>
+					<dt>수업 내용</dt>
+					<dd id="curriculum"></dd>
+					<dt>진행 방식</dt>
+					<dd id="format"></dd>
+				</dl>
+				<button class="button" data-consult>
+					이 과정 상담하기
+					<svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+				</button>
+			</div>
+		</dialog>
+		<dialog id="consult-dialog" aria-labelledby="consult-title">
+			<div class="panel">
+				<button class="round dismiss" aria-label="닫기">
+					<svg class="icon" aria-hidden="true"><use href="#close" /></svg>
+				</button>
+				<p class="overline" lang="en">Contact Rose</p>
+				<h2 id="consult-title">수업 상담</h2>
+				<p class="consult-note">
+					문의할 내용을 골라 문구를 복사하세요. 이곳에서 메시지가 전송되거나 수업이 예약되지는 않아요.
+				</p>
+				<div class="fields">
+					<label>
+						관심 프로그램
+						<select id="interest">
+							<option value="">수업 추천받기</option>
+						</select>
+					</label>
+					<label>
+						희망 시간대
+						<select id="time">
+							<option value="">시간 협의</option>
+							<option>평일 오전</option>
+							<option>평일 오후</option>
+							<option>평일 저녁</option>
+							<option>주말</option>
+						</select>
+					</label>
+				</div>
+				<label>
+					추가 질문
+					<span>(선택)</span>
+					<input id="question" placeholder="예) 친구와 운동 경험이 달라도 괜찮나요?" maxlength="200" />
+				</label>
+				<div class="message" id="message"></div>
+				<button class="button" id="copy-message">
+					상담 문구 복사
+					<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+						<rect x="8" y="8" width="12" height="13" rx="2" />
+						<path d="M15 5V3H3v12h2" />
+					</svg>
+				</button>
+				<p role="status" id="copy-status"></p>
+			</div>
+		</dialog>
+	</body>
+</html>
