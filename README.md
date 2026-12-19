@@ -16,6 +16,31 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory site
 
 사진, 글꼴, 아이콘이 모두 `site/`에 있어 별도의 빌드나 외부 서비스가 필요하지 않습니다.
 
+## Streamlit Community Cloud에서 실행
+
+[배포 화면](https://share.streamlit.io/)에서 아래 값을 입력합니다.
+
+| 항목 | 입력값 |
+| --- | --- |
+| Repository | `wscrony/Philates` |
+| Branch | `main` |
+| Main file path | `streamlit_app.py` |
+
+[Streamlit 배포 안내](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)에 따라
+App URL은 기본값을 유지하거나 사용 가능한 이름을 지정할 수 있습니다.
+
+로컬에서 같은 앱을 확인하려면 프로젝트 루트에서 Python 3.12 가상 환경을 활성화한 뒤 실행합니다.
+
+```sh
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_app.py
+```
+
+`static`은 `site/`를 가리키는 심볼릭 링크입니다.
+[정적 파일 제공 설정](https://docs.streamlit.io/develop/concepts/configuration/serving-static-files)을 통해
+기존 사이트의 HTML, 사진, 글꼴과 스크립트를 그대로 사용합니다.
+개발 도구 설치 후 `STREAMLIT_TEST=1 make unit`으로 Streamlit 화면도 테스트할 수 있습니다.
+
 ## 첫 버전의 범위
 
 - **홈과 코치 소개**에서 사진을 넘기고 로즈 코치의 수업 방식을 읽을 수 있습니다.
